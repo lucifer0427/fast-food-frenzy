@@ -1,0 +1,24 @@
+{
+  "id": "/fast-food-frenzy/",
+  "name": "Fast Food Frenzy — 極味速食大亨",
+  "short_name": "極味速食大亨",
+  "description": "高畫質 2D 精緻插畫風速食店模擬經營大亨遊戲，專為平板與瀏覽器打造。",
+  "start_url": "/fast-food-frenzy/",
+  "scope": "/fast-food-frenzy/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1c100b",
+  "theme_color": "#7F1D1D",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

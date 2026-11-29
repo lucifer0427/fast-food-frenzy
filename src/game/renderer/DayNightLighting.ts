@@ -1,0 +1,83 @@
+import { Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { GRID_COLS, GRID_ROWS, TILE_SIZE } from '../data/catalog';
+
+const WORLD_W = GRID_COLS * TILE_SIZE;
+const WORLD_H = GRID_ROWS * TILE_SIZE;
+
+function createSoftGlowTexture(): Texture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const grad = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2,
+  );
+  grad.addColorStop(0, 'rgba(255, 186, 82, 0.42)');
+  grad.addColorStop(0.45, 'rgba(255, 160, 60, 0.16)');
+  grad.addColorStop(1, 'rgba(255, 160, 60, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  return Texture.from(canvas);
+}
+
+export class DayNightLighting {
+  readonly container = new Container();
+  private ambientOverlay = new Graphics();
+  private warmGlowContainer = new Container();
+
+  constructor() {
+    this.ambientOverlay.rect(0, 0, WORLD_W, WORLD_H).fill({ color: 0xffffff });
+    this.ambientOverlay.alpha = 0;
+
+    const glowTex = createSoftGlowTexture();
+    const spots = [
+      { x: 720, y: 420, size: 540 },
+      { x: 1120, y: 270, size: 580 },
+      { x: 1320, y: 520, size: 500 },
+      { x: 260, y: 380, size: 480 },
+    ];
+    for (const s of spots) {
+      const sp = new Sprite(glowTex);
+      sp.anchor.set(0.5);
+      sp.position.set(s.x, s.y);
+      sp.width = s.size;
+      sp.height = s.size;
+      sp.blendMode = 'add';
+      this.warmGlowContainer.addChild(sp);
+    }
+    this.warmGlowContainer.alpha = 0.25;
+
+    this.container.addChild(this.ambientOverlay);
+    this.container.addChild(this.warmGlowContainer);
+  }
+
+  update(minuteOfDay: number): void {
+    const hour = minuteOfDay / 60;
+
+    if (hour < 10.5) {
+      const t = Math.max(0, (10.5 - hour) / 2.5);
+      this.ambientOverlay.tint = 0xffedd5;
+      this.ambientOverlay.alpha = 0.08 * t;
+      this.warmGlowContainer.alpha = 0.3;
+    } else if (hour < 16.5) {
+      this.ambientOverlay.alpha = 0;
+      this.warmGlowContainer.alpha = 0.18;
+    } else if (hour < 19.5) {
+      const t = (hour - 16.5) / 3.0;
+      this.ambientOverlay.tint = 0xfb923c;
+      this.ambientOverlay.alpha = 0.13 * t;
+      this.warmGlowContainer.alpha = 0.3 + 0.45 * t;
+    } else {
+      const t = Math.min(1, (hour - 19.5) / 2.0);
+      this.ambientOverlay.tint = 0x1e1b4b;
+      this.ambientOverlay.alpha = 0.16 + 0.14 * t;
+      this.warmGlowContainer.alpha = 0.78 + 0.22 * t;
+    }
+  }
+}
