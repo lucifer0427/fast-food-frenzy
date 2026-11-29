@@ -229,7 +229,7 @@ export class DinerRenderer {
     if (!this.app) return;
     const vw = this.host.clientWidth || window.innerWidth;
     const vh = this.host.clientHeight || window.innerHeight;
-    this.baseScale = Math.min(vw / WORLD_W, vh / WORLD_H);
+    this.baseScale = Math.max(vw / WORLD_W, vh / WORLD_H);
     this.applyCameraTransform();
   }
 
@@ -238,8 +238,8 @@ export class DinerRenderer {
     const vw = this.host.clientWidth || window.innerWidth;
     const vh = this.host.clientHeight || window.innerHeight;
     const totalScale = this.baseScale * this.userZoom;
-    const maxPanX = Math.max(120, (WORLD_W * totalScale - vw) * 0.5 + 120);
-    const maxPanY = Math.max(90, (WORLD_H * totalScale - vh) * 0.5 + 90);
+    const maxPanX = Math.max(120, Math.abs(WORLD_W * totalScale - vw) * 0.5 + 140);
+    const maxPanY = Math.max(120, Math.abs(WORLD_H * totalScale - vh) * 0.5 + 140);
     this.panX = Math.max(-maxPanX, Math.min(maxPanX, this.panX));
     this.panY = Math.max(-maxPanY, Math.min(maxPanY, this.panY));
 
@@ -288,7 +288,7 @@ export class DinerRenderer {
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (this.lastPinchDist && dist > 10) {
           const factor = dist / this.lastPinchDist;
-          this.userZoom = Math.max(0.85, Math.min(3.2, this.userZoom * factor));
+          this.userZoom = Math.max(0.6, Math.min(2.6, this.userZoom * factor));
           this.applyCameraTransform();
         }
         this.lastPinchDist = dist;
@@ -331,7 +331,7 @@ export class DinerRenderer {
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.08 : 0.92;
-      this.userZoom = Math.max(0.85, Math.min(1.85, this.userZoom * factor));
+      this.userZoom = Math.max(0.6, Math.min(2.6, this.userZoom * factor));
       this.applyCameraTransform();
     };
 
