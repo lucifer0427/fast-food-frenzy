@@ -288,7 +288,7 @@ export class DinerRenderer {
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (this.lastPinchDist && dist > 10) {
           const factor = dist / this.lastPinchDist;
-          this.userZoom = Math.max(0.85, Math.min(2.4, this.userZoom * factor));
+          this.userZoom = Math.max(0.85, Math.min(3.2, this.userZoom * factor));
           this.applyCameraTransform();
         }
         this.lastPinchDist = dist;

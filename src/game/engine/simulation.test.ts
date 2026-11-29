@@ -48,7 +48,7 @@ describe('GameSimulation', () => {
     const res = sim.hireStaff(cashierCandidate);
     expect(res.ok).toBe(true);
     for (const s of sim.staff.filter((m) => m.role === 'cashier')) {
-      expect(s.x).toBeGreaterThan(7);
+      expect(s.x).toBeGreaterThan(9);
     }
   });
 

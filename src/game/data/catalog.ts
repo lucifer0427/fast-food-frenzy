@@ -7,12 +7,12 @@ import type {
   StaffMember,
 } from '../types/game';
 
-export const GRID_COLS = 24;
-export const GRID_ROWS = 13;
-export const TILE_SIZE = 96; // 24*96 = 2304, 13*96 = 1248 internal world units
-export const KITCHEN_MAX_COL = 7; // cols 0..7 = kitchen, cols 8..23 = dining/counter
-export const ENTRANCE_TILE = { x: 15, y: 12 };
-export const EXIT_TILE = { x: 16, y: 12 };
+export const GRID_COLS = 30;
+export const GRID_ROWS = 25;
+export const TILE_SIZE = 96; // 30*96 = 2880, 25*96 = 2400 internal world units
+export const KITCHEN_MAX_COL = 9; // cols 0..9 = kitchen, cols 10..29 = dining/counter
+export const ENTRANCE_TILE = { x: 19, y: 24 };
+export const EXIT_TILE = { x: 20, y: 24 };
 
 export const DAY_START_MINUTE = 8 * 60; // 08:00
 export const DAY_END_MINUTE = 22 * 60; // 22:00 (14 hours = 840 game minutes)
@@ -298,12 +298,12 @@ export const STAFF_CANDIDATES: StaffCandidate[] = [
 ];
 
 export const INITIAL_EQUIPMENT: PlacedEquipment[] = [
-  { id: 'eq_counter_1', type: 'counter', gx: 9, gy: 5, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_grill_1', type: 'grill', gx: 2, gy: 3, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_fryer_1', type: 'fryer', gx: 2, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_booth_1', type: 'booth', gx: 14, gy: 3, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_booth_2', type: 'booth', gx: 17, gy: 3, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_plant_1', type: 'decor_plant', gx: 12, gy: 1, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_counter_1', type: 'counter', gx: 12, gy: 10, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_grill_1', type: 'grill', gx: 3, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_fryer_1', type: 'fryer', gx: 3, gy: 12, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_booth_1', type: 'booth', gx: 18, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_booth_2', type: 'booth', gx: 22, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_plant_1', type: 'decor_plant', gx: 15, gy: 2, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
 ];
 
 export function createStarterStaff(): StaffMember[] {
@@ -313,8 +313,8 @@ export function createStarterStaff(): StaffMember[] {
     {
       ...chef,
       id: 'staff_starter_chef',
-      x: 4,
-      y: 5,
+      x: 5,
+      y: 9,
       state: 'idle',
       path: [],
       targetEquipmentId: null,
@@ -324,8 +324,8 @@ export function createStarterStaff(): StaffMember[] {
     {
       ...cashier,
       id: 'staff_starter_cashier',
-      x: 8,
-      y: 5,
+      x: 11,
+      y: 10,
       state: 'idle',
       path: [],
       targetEquipmentId: null,

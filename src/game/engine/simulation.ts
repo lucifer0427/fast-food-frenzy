@@ -238,7 +238,7 @@ export class GameSimulation {
   }
 
   hireStaff(candidate: StaffCandidate): { ok: boolean; reason?: string } {
-    if (this.staff.length >= 14) return { ok: false, reason: '員工數量已達上限 (14)' };
+    if (this.staff.length >= 18) return { ok: false, reason: '員工數量已達上限 (18)' };
     if (this.money < candidate.hireCost) {
       return { ok: false, reason: `資金不足（需要簽約金 $${candidate.hireCost}）` };
     }
@@ -246,13 +246,13 @@ export class GameSimulation {
     const counter = this.equipment.find((e) => e.type === 'counter');
     const spawnPos =
       candidate.role === 'chef'
-        ? { x: 4, y: 6 }
+        ? { x: 5, y: 10 }
         : candidate.role === 'cashier'
           ? {
               x: counter ? Math.max(KITCHEN_MAX_COL + 1, counter.gx - 1) : KITCHEN_MAX_COL + 1,
-              y: counter ? counter.gy : 5,
+              y: counter ? counter.gy : 10,
             }
-          : { x: 11, y: 6 };
+          : { x: 14, y: 11 };
 
     const member: StaffMember = {
       ...candidate,
@@ -367,7 +367,7 @@ export class GameSimulation {
     }
 
     const counters = this.equipment.filter((e) => e.type === 'counter' || e.type === 'kiosk');
-    if (counters.length === 0 || this.customers.length >= 22) {
+    if (counters.length === 0 || this.customers.length >= 32) {
       this.spawnCooldownSec = 2;
       return;
     }
