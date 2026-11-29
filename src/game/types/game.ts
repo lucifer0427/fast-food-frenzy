@@ -105,6 +105,7 @@ export interface CustomerAgent {
   desiredItemId: string;
   orderId: string | null;
   boothId: string | null;
+  queueTargetTile?: { x: number; y: number };
   patience: number; // 0..100
   maxPatience: number;
   eatTimer: number;

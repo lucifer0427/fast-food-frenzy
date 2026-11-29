@@ -69,4 +69,17 @@ describe('GameSimulation', () => {
     }
     expect(sawSeated).toBe(true);
   });
+
+  it('assigns distinct queue tiles so customers do not overlap at the counter', () => {
+    const sim = new GameSimulation();
+    // Run long enough for multiple customers to spawn and queue
+    for (let i = 0; i < 200; i++) {
+      sim.step(0.1);
+    }
+    const queuingTargets = sim.customers
+      .filter((c) => c.queueTargetTile && (c.state === 'entering' || c.state === 'queuing' || c.state === 'waiting_food'))
+      .map((c) => `${c.queueTargetTile!.x},${c.queueTargetTile!.y}`);
+    const unique = new Set(queuingTargets);
+    expect(unique.size).toBe(queuingTargets.length);
+  });
 });

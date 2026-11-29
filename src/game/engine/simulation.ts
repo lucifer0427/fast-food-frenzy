@@ -36,6 +36,7 @@ import {
 import {
   findNearestWalkableAdjacent,
   findPath,
+  isWalkable,
   validateEquipmentPlacement,
 } from './pathfinding';
 
@@ -409,15 +410,26 @@ export class GameSimulation {
     const name = names[Math.floor(Math.random() * names.length)];
     const maxPatience = type === 'office' ? 68 : type === 'vip' ? 78 : 92;
 
-    const targetCounter = counters[Math.floor(Math.random() * counters.length)];
-    const standTile =
-      findNearestWalkableAdjacent(
-        targetCounter.gx,
-        targetCounter.gy,
-        ENTRANCE_TILE.x,
-        ENTRANCE_TILE.y,
-        this.equipment,
-      ) ?? { x: targetCounter.gx + 1, y: targetCounter.gy };
+    // Pick the counter/kiosk with the fewest customers currently heading to or waiting at it
+    const sortedCounters = [...counters].sort((a, b) => {
+      const countA = this.customers.filter(
+        (c) =>
+          (c.state === 'entering' || c.state === 'queuing' || c.state === 'waiting_food') &&
+          c.queueTargetTile &&
+          Math.abs(c.queueTargetTile.x - a.gx) <= 6 &&
+          Math.abs(c.queueTargetTile.y - a.gy) <= 2,
+      ).length;
+      const countB = this.customers.filter(
+        (c) =>
+          (c.state === 'entering' || c.state === 'queuing' || c.state === 'waiting_food') &&
+          c.queueTargetTile &&
+          Math.abs(c.queueTargetTile.x - b.gx) <= 6 &&
+          Math.abs(c.queueTargetTile.y - b.gy) <= 2,
+      ).length;
+      return countA - countB;
+    });
+    const targetCounter = sortedCounters[0];
+    const standTile = this.findQueueTileForCounter(targetCounter);
 
     const path = findPath(ENTRANCE_TILE, standTile, this.equipment);
 
@@ -432,6 +444,7 @@ export class GameSimulation {
       desiredItemId: chosenItem.id,
       orderId: null,
       boothId: null,
+      queueTargetTile: standTile,
       patience: maxPatience,
       maxPatience,
       eatTimer: 0,
@@ -441,6 +454,54 @@ export class GameSimulation {
     };
 
     this.customers.push(customer);
+  }
+
+  private findQueueTileForCounter(counter: PlacedEquipment): { x: number; y: number } {
+    const occupied = new Set<string>();
+    for (const c of this.customers) {
+      if (c.state === 'entering' || c.state === 'queuing' || c.state === 'waiting_food') {
+        if (c.queueTargetTile) {
+          occupied.add(`${c.queueTargetTile.x},${c.queueTargetTile.y}`);
+        } else {
+          occupied.add(`${Math.round(c.x)},${Math.round(c.y)}`);
+        }
+      }
+    }
+
+    const candidates: Array<{ x: number; y: number }> = [];
+    // Primary neat horizontal line in front of counter (+x)
+    for (let dx = 1; dx <= 6; dx++) {
+      candidates.push({ x: counter.gx + dx, y: counter.gy });
+    }
+    // Secondary rows (+y and -y)
+    for (let dx = 0; dx <= 5; dx++) {
+      candidates.push({ x: counter.gx + dx, y: counter.gy + 1 });
+      candidates.push({ x: counter.gx + dx, y: counter.gy - 1 });
+    }
+    for (let dx = 1; dx <= 4; dx++) {
+      candidates.push({ x: counter.gx + dx, y: counter.gy + 2 });
+    }
+
+    for (const pt of candidates) {
+      if (
+        pt.x > KITCHEN_MAX_COL &&
+        isWalkable(pt.x, pt.y, this.equipment) &&
+        !occupied.has(`${pt.x},${pt.y}`)
+      ) {
+        return pt;
+      }
+    }
+
+    return (
+      findNearestWalkableAdjacent(
+        counter.gx,
+        counter.gy,
+        ENTRANCE_TILE.x,
+        ENTRANCE_TILE.y,
+        this.equipment,
+        (nx) => nx > KITCHEN_MAX_COL,
+      ) ?? { x: counter.gx + 1, y: counter.gy }
+    );
   }
 
   private moveAgentAlongPath(
