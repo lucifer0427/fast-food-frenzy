@@ -45,6 +45,7 @@ interface EntitySpriteNode {
   levelText: Text;
   progressBg: Graphics;
   progressFill: Graphics;
+  bubbleBg?: Graphics;
   foodIcon?: Sprite;
   dirtyBadge?: Graphics;
 }
@@ -441,21 +442,28 @@ export class DinerRenderer {
     progressBg.visible = false;
     progressFill.visible = false;
 
+    const bubbleBg = new Graphics();
+    bubbleBg
+      .roundRect(-22, -sizePx * 0.96 - 22, 44, 40, 12)
+      .fill({ color: 0xfff8f0, alpha: 0.96 })
+      .stroke({ color: 0xd97706, width: 2.5 });
+    bubbleBg.visible = false;
+
     const foodIcon = new Sprite();
     foodIcon.anchor.set(0.5);
-    foodIcon.width = 30;
-    foodIcon.height = 30;
-    foodIcon.position.set(0, -sizePx * 0.92);
+    foodIcon.width = 28;
+    foodIcon.height = 28;
+    foodIcon.position.set(0, -sizePx * 0.96 - 2);
     foodIcon.visible = false;
 
     const dirtyBadge = new Graphics();
     dirtyBadge.circle(24, -sizePx * 0.55, 10).fill({ color: 0x92400e }).stroke({ color: 0xfde68a, width: 2 });
     dirtyBadge.visible = false;
 
-    root.addChild(sprite, badge, levelText, progressBg, progressFill, foodIcon, dirtyBadge);
+    root.addChild(sprite, badge, levelText, progressBg, progressFill, bubbleBg, foodIcon, dirtyBadge);
     this.entityLayer.addChild(root);
 
-    node = { root, sprite, badge, levelText, progressBg, progressFill, foodIcon, dirtyBadge };
+    node = { root, sprite, badge, levelText, progressBg, progressFill, bubbleBg, foodIcon, dirtyBadge };
     this.entityNodes.set(id, node);
     return node;
   }
@@ -542,13 +550,14 @@ export class DinerRenderer {
       node.levelText.visible = false;
 
       // Show desired food bubble while waiting
-      if (node.foodIcon) {
+      if (node.foodIcon && node.bubbleBg) {
         if (c.state === 'queuing' || c.state === 'waiting_food') {
           const item = this.sim.menu.find((m) => m.id === c.desiredItemId);
           if (item) {
             const fTex = this.textures.get(item.assetKey);
             if (fTex) node.foodIcon.texture = fTex;
             node.foodIcon.visible = true;
+            node.bubbleBg.visible = true;
           }
           // Patience bar
           const ratio = Math.max(0, c.patience / c.maxPatience);
@@ -562,6 +571,7 @@ export class DinerRenderer {
           node.progressFill.visible = true;
         } else {
           node.foodIcon.visible = false;
+          node.bubbleBg.visible = false;
           node.progressBg.visible = false;
           node.progressFill.visible = false;
         }

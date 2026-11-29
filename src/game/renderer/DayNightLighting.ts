@@ -18,8 +18,9 @@ function createSoftGlowTexture(): Texture {
     size / 2,
     size / 2,
   );
-  grad.addColorStop(0, 'rgba(255, 186, 82, 0.42)');
-  grad.addColorStop(0.45, 'rgba(255, 160, 60, 0.16)');
+  grad.addColorStop(0, 'rgba(255, 196, 108, 0.24)');
+  grad.addColorStop(0.4, 'rgba(255, 174, 72, 0.09)');
+  grad.addColorStop(0.75, 'rgba(255, 160, 60, 0.02)');
   grad.addColorStop(1, 'rgba(255, 160, 60, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
