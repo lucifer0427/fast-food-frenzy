@@ -32,18 +32,18 @@ def wrap_svg(width: int, height: int, body: str) -> str:
 
 def diner_floor_svg() -> str:
     tiles = []
-    # Kitchen slate tiles (cols 0..5) with subtle bevel & grout
-    for r in range(9):
-        for c in range(6):
+    # Kitchen slate tiles (cols 0..7, rows 0..12)
+    for r in range(13):
+        for c in range(8):
             x, y = c * 96, r * 96
             shade = "#2f3642" if (r + c) % 2 == 0 else "#282e38"
             tiles.append(
                 f'<rect x="{x}" y="{y}" width="96" height="96" fill="{shade}" stroke="#1b2028" stroke-width="2"/>'
                 f'<rect x="{x+3}" y="{y+3}" width="90" height="90" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>'
             )
-    # Dining warm checkerboard tiles (cols 6..15)
-    for r in range(9):
-        for c in range(6, 16):
+    # Dining warm checkerboard tiles (cols 8..23, rows 0..12)
+    for r in range(13):
+        for c in range(8, 24):
             x, y = c * 96, r * 96
             if r == 0:
                 shade = "#5c2b1c"
@@ -85,50 +85,56 @@ def diner_floor_svg() -> str:
     </defs>
     {tiles_str}
     <!-- Kitchen floor drain & stainless trim -->
-    <rect x="256" y="400" width="64" height="64" rx="8" fill="#1e242d" stroke="#475569" stroke-width="2"/>
-    <line x1="268" y1="414" x2="308" y2="414" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-    <line x1="268" y1="432" x2="308" y2="432" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-    <line x1="268" y1="450" x2="308" y2="450" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <rect x="352" y="592" width="64" height="64" rx="8" fill="#1e242d" stroke="#475569" stroke-width="2"/>
+    <line x1="364" y1="606" x2="404" y2="606" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="364" y1="624" x2="404" y2="624" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="364" y1="642" x2="404" y2="642" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
 
     <!-- Top wood & brick wainscot wall + ambient occlusion shadow -->
-    <rect x="0" y="80" width="1536" height="28" fill="url(#wallAO)"/>
-    <rect x="0" y="0" width="1536" height="76" fill="url(#wallGrad)"/>
-    <rect x="0" y="72" width="1536" height="10" fill="url(#brassDivider)"/>
+    <rect x="0" y="80" width="2304" height="28" fill="url(#wallAO)"/>
+    <rect x="0" y="0" width="2304" height="76" fill="url(#wallGrad)"/>
+    <rect x="0" y="72" width="2304" height="10" fill="url(#brassDivider)"/>
 
-    <!-- Kitchen / Dining brass & dark oak floor divider -->
-    <rect x="564" y="0" width="24" height="864" fill="#000" fill-opacity="0.14"/>
-    <rect x="570" y="0" width="12" height="864" fill="url(#brassDivider)"/>
+    <!-- Kitchen / Dining brass & dark oak floor divider (at col 8 = 768px) -->
+    <rect x="756" y="0" width="24" height="1248" fill="#000" fill-opacity="0.14"/>
+    <rect x="762" y="0" width="12" height="1248" fill="url(#brassDivider)"/>
 
     <!-- Illustrated Menu Boards on Dining Wall -->
-    <g transform="translate(720, 12)">
-      <rect width="170" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
+    <g transform="translate(960, 12)">
+      <rect width="190" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
       <circle cx="30" cy="26" r="14" fill="#d97706"/>
       <rect x="18" y="24" width="24" height="6" rx="3" fill="#5c240c"/>
-      <text x="56" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">BURGERS</text>
-      <text x="56" y="39" fill="#fca5a5" font-family="sans-serif" font-weight="700" font-size="10">HOT &amp; JUICY</text>
+      <text x="58" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">BURGERS</text>
+      <text x="58" y="39" fill="#fca5a5" font-family="sans-serif" font-weight="700" font-size="10">HOT &amp; JUICY</text>
     </g>
-    <g transform="translate(920, 12)">
-      <rect width="170" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
+    <g transform="translate(1220, 12)">
+      <rect width="190" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
       <rect x="20" y="14" width="18" height="24" rx="3" fill="#dc2626"/>
       <rect x="22" y="10" width="14" height="8" rx="2" fill="#facc15"/>
-      <text x="52" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">CRISPY FRIES</text>
-      <text x="52" y="39" fill="#86efac" font-family="sans-serif" font-weight="700" font-size="10">TRUFFLE SALT</text>
+      <text x="54" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">CRISPY FRIES</text>
+      <text x="54" y="39" fill="#86efac" font-family="sans-serif" font-weight="700" font-size="10">TRUFFLE SALT</text>
     </g>
-    <g transform="translate(1120, 12)">
-      <rect width="170" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
+    <g transform="translate(1480, 12)">
+      <rect width="190" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
       <path d="M22 18 L36 18 L34 40 L24 40 Z" fill="#f472b6"/>
-      <text x="50" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">SHAKES &amp; SODA</text>
-      <text x="50" y="39" fill="#7dd3fc" font-family="sans-serif" font-weight="700" font-size="10">ICE COLD</text>
+      <text x="52" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">SHAKES &amp; SODA</text>
+      <text x="52" y="39" fill="#7dd3fc" font-family="sans-serif" font-weight="700" font-size="10">ICE COLD</text>
+    </g>
+    <g transform="translate(1740, 12)">
+      <rect width="190" height="52" rx="8" fill="#1e130e" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="30" cy="26" r="14" fill="#fbbf24"/>
+      <text x="54" y="23" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="11">VIP COMBOS</text>
+      <text x="54" y="39" fill="#f9a8d4" font-family="sans-serif" font-weight="700" font-size="10">CHEF SPECIAL</text>
     </g>
 
-    <!-- Bottom glass storefront & entrance mat (cols 11..12, row 8) -->
-    <rect x="0" y="838" width="1048" height="26" fill="#2d1710"/>
-    <rect x="40" y="842" width="960" height="10" rx="4" fill="url(#glassReflect)"/>
-    <rect x="1256" y="838" width="280" height="26" fill="#2d1710"/>
-    <rect x="1276" y="842" width="240" height="10" rx="4" fill="url(#glassReflect)"/>
-    <rect x="1050" y="772" width="198" height="92" rx="12" fill="url(#sidewalk)" stroke="#f5c76b" stroke-width="3"/>
-    <rect x="1068" y="786" width="162" height="62" rx="8" fill="#991b1b" stroke="#fbbf24" stroke-width="2.5"/>
-    <text x="1149" y="824" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="3">WELCOME</text>
+    <!-- Bottom glass storefront & entrance mat (cols 15..16, row 12 -> x=1440..1632, y=1152..1248) -->
+    <rect x="0" y="1222" width="1436" height="26" fill="#2d1710"/>
+    <rect x="40" y="1226" width="1350" height="10" rx="4" fill="url(#glassReflect)"/>
+    <rect x="1636" y="1222" width="668" height="26" fill="#2d1710"/>
+    <rect x="1660" y="1226" width="600" height="10" rx="4" fill="url(#glassReflect)"/>
+    <rect x="1438" y="1156" width="198" height="92" rx="12" fill="url(#sidewalk)" stroke="#f5c76b" stroke-width="3"/>
+    <rect x="1456" y="1170" width="162" height="62" rx="8" fill="#991b1b" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="1537" y="1208" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="3">WELCOME</text>
     """
 
 
@@ -479,7 +485,7 @@ def pwa_icon_svg() -> str:
 
 def main() -> None:
     jobs: list[tuple[str, int, int, Path, bool]] = []
-    jobs.append((diner_floor_svg(), 1536, 864, ASSETS / "bg" / "diner_floor.webp", False))
+    jobs.append((diner_floor_svg(), 2304, 1248, ASSETS / "bg" / "diner_floor.webp", False))
     jobs.append((hero_cover_svg(), 1920, 1080, ASSETS / "bg" / "hero_cover.webp", False))
 
     for name, svg in equipment_svgs().items():

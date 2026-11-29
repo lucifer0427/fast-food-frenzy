@@ -34,7 +34,7 @@ export function StaffModal() {
           <div>
             <h2 className="text-xl font-extrabold text-[#fff8f0]">員工招募與編制管理</h2>
             <p className="text-xs text-amber-200/80">
-              目前在職 {snapshot.staff.length} / 10 人 · 每日總薪資 ${totalWages}
+              目前在職 {snapshot.staff.length} / 14 人 · 每日總薪資 ${totalWages}
             </p>
           </div>
           <button
@@ -118,7 +118,7 @@ export function StaffModal() {
                     <button
                       type="button"
                       onClick={() => hireStaff(c)}
-                      disabled={!affordable || snapshot.staff.length >= 10}
+                      disabled={!affordable || snapshot.staff.length >= 14}
                       className="touch-target w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#052e16] font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <UserPlus className="w-4 h-4" />

@@ -38,10 +38,11 @@ export class DayNightLighting {
 
     const glowTex = createSoftGlowTexture();
     const spots = [
-      { x: 720, y: 420, size: 540 },
-      { x: 1120, y: 270, size: 580 },
-      { x: 1320, y: 520, size: 500 },
-      { x: 260, y: 380, size: 480 },
+      { x: 960, y: 520, size: 720 },
+      { x: 1520, y: 360, size: 780 },
+      { x: 1960, y: 680, size: 700 },
+      { x: 1360, y: 860, size: 680 },
+      { x: 380, y: 560, size: 640 },
     ];
     for (const s of spots) {
       const sp = new Sprite(glowTex);
