@@ -546,7 +546,12 @@ export class DinerRenderer {
       const isMoving = c.state === 'entering' || c.state === 'seating' || c.state === 'leaving';
       const bounce = isMoving ? Math.abs(Math.sin(timeMs * 0.011)) * 5 : 0;
       node.root.position.set(px, py - bounce);
-      node.root.zIndex = py + 2;
+      if (c.state === 'eating' && c.boothId) {
+        const booth = this.sim.equipment.find((e) => e.id === c.boothId);
+        node.root.zIndex = booth ? (booth.gy + 0.88) * TILE_SIZE : py + 2;
+      } else {
+        node.root.zIndex = py + 2;
+      }
       node.levelText.visible = false;
 
       // Show desired food bubble while waiting

@@ -7,6 +7,7 @@ import {
   INITIAL_EQUIPMENT,
   INITIAL_MENU,
   INITIAL_MILESTONES,
+  KITCHEN_MAX_COL,
   createStarterStaff,
   getEquipmentCatalog,
 } from '../data/catalog';
@@ -131,6 +132,7 @@ export class GameSimulation {
     this.menu = save.menu.map((m) => ({ ...m }));
     this.staff = save.staff.map((s) => ({
       ...s,
+      x: s.role !== 'chef' && s.x <= KITCHEN_MAX_COL ? KITCHEN_MAX_COL + 1 : s.x,
       state: 'idle',
       path: [],
       targetEquipmentId: null,
@@ -241,11 +243,22 @@ export class GameSimulation {
       return { ok: false, reason: `資金不足（需要簽約金 $${candidate.hireCost}）` };
     }
     this.money -= candidate.hireCost;
+    const counter = this.equipment.find((e) => e.type === 'counter');
+    const spawnPos =
+      candidate.role === 'chef'
+        ? { x: 3, y: 4 }
+        : candidate.role === 'cashier'
+          ? {
+              x: counter ? Math.max(KITCHEN_MAX_COL + 1, counter.gx - 1) : KITCHEN_MAX_COL + 1,
+              y: counter ? counter.gy : 4,
+            }
+          : { x: 8, y: 5 };
+
     const member: StaffMember = {
       ...candidate,
       id: uid('staff'),
-      x: 4,
-      y: 4,
+      x: spawnPos.x,
+      y: spawnPos.y,
       state: 'idle',
       path: [],
       targetEquipmentId: null,
@@ -521,19 +534,39 @@ export class GameSimulation {
         if (arrived) {
           c.state = 'eating';
           c.eatTimer = 4.5;
+          if (c.boothId) {
+            const booth = this.equipment.find((e) => e.id === c.boothId);
+            if (booth) {
+              c.x = booth.gx - 0.25;
+              c.y = booth.gy - 0.04;
+            }
+          }
         }
       } else if (c.state === 'eating') {
         c.eatTimer -= dt;
         if (c.eatTimer <= 0) {
+          let exitStart = { x: Math.round(c.x), y: Math.round(c.y) };
           if (c.boothId) {
             const booth = this.equipment.find((e) => e.id === c.boothId);
             if (booth) {
               booth.occupantId = null;
               booth.dirty = true;
+              const adj = findNearestWalkableAdjacent(
+                booth.gx,
+                booth.gy,
+                EXIT_TILE.x,
+                EXIT_TILE.y,
+                this.equipment,
+              );
+              if (adj) {
+                c.x = adj.x;
+                c.y = adj.y;
+                exitStart = adj;
+              }
             }
           }
           c.state = 'leaving';
-          c.path = findPath({ x: Math.round(c.x), y: Math.round(c.y) }, EXIT_TILE, this.equipment);
+          c.path = findPath(exitStart, EXIT_TILE, this.equipment);
         }
       } else if (c.state === 'leaving') {
         const arrived = this.moveAgentAlongPath(c, 2.7, dt);
@@ -716,13 +749,22 @@ export class GameSimulation {
       );
       const counter = this.equipment.find((e) => e.type === 'counter');
       if (queuedOrder && counter) {
-        const spot = findNearestWalkableAdjacent(
-          counter.gx,
-          counter.gy,
-          Math.round(s.x),
-          Math.round(s.y),
-          this.equipment,
-        );
+        const spot =
+          findNearestWalkableAdjacent(
+            counter.gx,
+            counter.gy,
+            Math.round(s.x),
+            Math.round(s.y),
+            this.equipment,
+            (nx) => nx > KITCHEN_MAX_COL,
+          ) ??
+          findNearestWalkableAdjacent(
+            counter.gx,
+            counter.gy,
+            Math.round(s.x),
+            Math.round(s.y),
+            this.equipment,
+          );
         if (spot) {
           s.targetOrderId = queuedOrder.id;
           s.targetEquipmentId = counter.id;

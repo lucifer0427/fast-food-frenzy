@@ -30,4 +30,43 @@ describe('GameSimulation', () => {
     expect(restored.equipment.length).toBe(save.equipment.length);
     expect(restored.money).toBe(save.money);
   });
+
+  it('spawns and keeps cashiers outside the kitchen', () => {
+    const sim = new GameSimulation();
+    const cashierCandidate = {
+      candidateId: 'test_cashier',
+      name: '測試收銀',
+      role: 'cashier' as const,
+      speed: 1.2,
+      skill: 1.2,
+      stamina: 1.1,
+      dailyWage: 150,
+      hireCost: 200,
+      bio: 'test',
+      assetKey: 'characters/staff_cashier.webp',
+    };
+    const res = sim.hireStaff(cashierCandidate);
+    expect(res.ok).toBe(true);
+    for (const s of sim.staff.filter((m) => m.role === 'cashier')) {
+      expect(s.x).toBeGreaterThan(5);
+    }
+  });
+
+  it('seats customers on the booth when eating', () => {
+    const sim = new GameSimulation();
+    let sawSeated = false;
+    for (let i = 0; i < 800; i++) {
+      sim.step(0.1);
+      for (const c of sim.customers) {
+        if (c.state === 'eating' && c.boothId) {
+          const booth = sim.equipment.find((e) => e.id === c.boothId);
+          if (booth && Math.abs(c.x - booth.gx) < 0.5 && Math.abs(c.y - booth.gy) < 0.5) {
+            sawSeated = true;
+          }
+        }
+      }
+      if (sawSeated) break;
+    }
+    expect(sawSeated).toBe(true);
+  });
 });

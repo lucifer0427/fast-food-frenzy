@@ -37,6 +37,7 @@ export function findNearestWalkableAdjacent(
   fromX: number,
   fromY: number,
   equipment: PlacedEquipment[],
+  filter?: (x: number, y: number) => boolean,
 ): GridPoint | null {
   const dirs = [
     { x: 0, y: 1 },
@@ -51,6 +52,7 @@ export function findNearestWalkableAdjacent(
     const nx = targetX + d.x;
     const ny = targetY + d.y;
     if (!isWalkable(nx, ny, equipment)) continue;
+    if (filter && !filter(nx, ny)) continue;
     const dist = Math.abs(nx - fromX) + Math.abs(ny - fromY);
     if (dist < bestDist) {
       bestDist = dist;
