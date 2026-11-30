@@ -28,15 +28,15 @@ export class ParticleSystem {
   private labels: FloatingLabel[] = [];
 
   private readonly labelStyle = new TextStyle({
-    fontFamily: '"Plus Jakarta Sans", "Noto Sans TC", sans-serif',
-    fontSize: 22,
+    fontFamily: '"Baloo 2", "Noto Sans TC", sans-serif',
+    fontSize: 24,
     fontWeight: '800',
-    fill: '#fde047',
-    stroke: { color: '#451a03', width: 4 },
+    fill: '#f97316',
+    stroke: { color: '#ffffff', width: 5 },
     dropShadow: {
-      alpha: 0.45,
+      alpha: 0.28,
       blur: 4,
-      color: '#000000',
+      color: '#7c2d12',
       distance: 2,
     },
   });

@@ -235,6 +235,34 @@ export class GameSimulation {
     const refund = Math.round(getEquipmentCatalog(eq.type).cost * 0.6);
     this.money += refund;
     this.equipment.splice(idx, 1);
+
+    // Prevent deadlocks if staff, orders, or customers were targeting this equipment
+    for (const s of this.staff) {
+      if (s.targetEquipmentId === id) {
+        s.state = 'idle';
+        s.path = [];
+        s.targetEquipmentId = null;
+        s.targetOrderId = null;
+        s.workProgress = 0;
+      }
+    }
+    for (const o of this.orders) {
+      if (o.cookStationId === id && o.status === 'cooking') {
+        o.status = 'pending_cook';
+        o.cookStationId = null;
+        o.cookProgress = 0;
+      }
+    }
+    for (const c of this.customers) {
+      if (c.boothId === id) {
+        c.boothId = null;
+        if (c.state === 'seating') {
+          c.state = 'eating';
+          c.eatTimer = 2.0;
+          c.path = [];
+        }
+      }
+    }
     return { ok: true };
   }
 
@@ -859,10 +887,14 @@ export class GameSimulation {
         this.equipment,
       );
       if (spot) {
+        const path = findPath({ x: Math.round(s.x), y: Math.round(s.y) }, spot, this.equipment);
+        if (path.length === 0 && (Math.round(s.x) !== spot.x || Math.round(s.y) !== spot.y)) {
+          return;
+        }
         freeStation.assignedStaffId = s.id;
         s.targetOrderId = pendingOrder.id;
         s.targetEquipmentId = freeStation.id;
-        s.path = findPath({ x: Math.round(s.x), y: Math.round(s.y) }, spot, this.equipment);
+        s.path = path;
         s.state = 'walking';
       }
     } else if (s.role === 'server') {

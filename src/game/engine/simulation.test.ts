@@ -82,4 +82,20 @@ describe('GameSimulation', () => {
     const unique = new Set(queuingTargets);
     expect(unique.size).toBe(queuingTargets.length);
   });
+
+  it('safely cleans up orders and staff when removing active equipment', () => {
+    const sim = new GameSimulation();
+    // Run until at least one order is cooking
+    for (let i = 0; i < 300; i++) {
+      sim.step(0.1);
+      if (sim.orders.some((o) => o.status === 'cooking')) break;
+    }
+    const cookingOrder = sim.orders.find((o) => o.status === 'cooking');
+    if (cookingOrder?.cookStationId) {
+      const res = sim.removeEquipment(cookingOrder.cookStationId);
+      expect(res.ok).toBe(true);
+      expect(cookingOrder.status).toBe('pending_cook');
+      expect(cookingOrder.cookStationId).toBeNull();
+    }
+  });
 });

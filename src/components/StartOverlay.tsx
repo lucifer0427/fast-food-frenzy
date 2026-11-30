@@ -16,6 +16,13 @@ export function StartOverlay() {
       <div className="absolute inset-0 bg-gradient-to-t from-orange-950/35 via-transparent to-sky-200/20" />
 
       <div className="relative z-10 max-w-2xl w-full mx-6 clay-card p-7 sm:p-9 text-center">
+        <div className="flex justify-center mb-2">
+          <img
+            src={assetUrl('assets/food/classic_burger.webp')}
+            alt="3D 黏土漢堡"
+            className="w-20 h-20 object-contain drop-shadow-md"
+          />
+        </div>
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 border-2 border-orange-300 text-orange-700 text-xs sm:text-sm font-extrabold mb-3">
           <Sparkles className="w-4 h-4 text-orange-500" />
           3D 黏土速食店 · 小老闆大挑戰

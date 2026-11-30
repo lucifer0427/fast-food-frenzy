@@ -40,7 +40,7 @@ export function MilestoneTracker() {
           <p className="text-orange-900/80">{nextQuest.description}</p>
           <div className="flex items-center justify-between text-[11px]">
             <span className="text-orange-700">
-              進度：{currentVal} / {nextQuest.targetValue}
+              進度：{Number.isInteger(currentVal) ? currentVal : currentVal.toFixed(1)} / {nextQuest.targetValue}
             </span>
             <span className="text-emerald-600 font-extrabold">獎勵 +${nextQuest.reward}</span>
           </div>

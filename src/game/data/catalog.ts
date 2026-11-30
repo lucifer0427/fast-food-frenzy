@@ -22,7 +22,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'counter',
     name: '點餐收銀櫃檯',
-    description: '顧客排隊點餐與出餐的核心櫃檯，升級可加快結帳速度。',
+    description: '客人排隊點餐的地方，升級後結帳會變得更快喔！',
     cost: 450,
     dailyUpkeep: 35,
     zone: 'dining',
@@ -34,7 +34,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'grill',
     name: '專業鐵板煎台',
-    description: '煎烤多汁牛肉排與脆培根，所有漢堡類餐點必備。',
+    description: '把漢堡肉煎得滋滋作響，做美味漢堡一定要有它！',
     cost: 550,
     dailyUpkeep: 45,
     zone: 'kitchen',
@@ -46,7 +46,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'fryer',
     name: '雙槽黃金油炸機',
-    description: '炸製松露脆薯與黃金脆雞排，出餐速度極快。',
+    description: '炸出香脆金黃的薯條和炸雞，出餐超級快！',
     cost: 500,
     dailyUpkeep: 40,
     zone: 'kitchen',
@@ -58,7 +58,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'drink_machine',
     name: '氣泡奶昔機',
-    description: '製作冰鎮氣泡可樂與濃郁草莓奶昔，高毛利飲品來源。',
+    description: '能做出冰涼可樂和草莓奶昔，材料便宜又很好賺喔！',
     cost: 480,
     dailyUpkeep: 35,
     zone: 'kitchen',
@@ -70,7 +70,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'kiosk',
     name: '自助點餐機',
-    description: '無需收銀員即可自動分流顧客點餐，大幅降低尖峰排隊。',
+    description: '客人可以自己點餐，不用排長長的隊伍！',
     cost: 850,
     dailyUpkeep: 50,
     zone: 'dining',
@@ -81,8 +81,8 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   },
   {
     type: 'booth',
-    name: '復古雙人卡座',
-    description: '提供顧客舒適內用座位，提升小費與停留滿意度。',
+    name: '軟綿綿卡座',
+    description: '讓客人坐著開心吃美食，還會多給小費喔！',
     cost: 320,
     dailyUpkeep: 15,
     zone: 'dining',
@@ -94,7 +94,7 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   {
     type: 'decor_plant',
     name: '綠意龜背芋盆栽',
-    description: '美化用餐空間，提升整體環境評分與 VIP 滿意度。',
+    description: '擺上可愛的植物讓餐廳更漂亮，客人心情會變好！',
     cost: 180,
     dailyUpkeep: 5,
     zone: 'any',
@@ -105,8 +105,8 @@ export const EQUIPMENT_CATALOG: EquipmentCatalogItem[] = [
   },
   {
     type: 'decor_neon',
-    name: '復古霓虹漢堡燈牌',
-    description: '吸睛招牌大幅提升店面魅力與客流量，夜晚更顯溫暖。',
+    name: '閃亮漢堡霓虹牌',
+    description: '超吸睛的漢堡招牌，會吸引更多客人來店裡玩！',
     cost: 420,
     dailyUpkeep: 15,
     zone: 'any',
@@ -121,7 +121,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'classic_burger',
     name: '經典起司牛肉堡',
-    description: '焦香手打牛排搭配融化切達起司與酥脆布里歐麵包。',
+    description: '香噴噴牛肉排加上融化起司和軟綿綿麵包！',
     station: 'grill',
     baseCost: 45,
     basePrice: 135,
@@ -138,7 +138,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'truffle_fries',
     name: '黃金松露脆薯',
-    description: '雙重油炸金黃脆薯拌入黑松露海鹽，香氣四溢。',
+    description: '咔滋咔滋的金黃脆薯條，大人小孩都超愛！',
     station: 'fryer',
     baseCost: 25,
     basePrice: 85,
@@ -155,7 +155,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'cola',
     name: '冰鎮氣泡可樂',
-    description: '綿密氣泡搭配檸檬片，解膩必點高毛利飲品。',
+    description: '咕嚕咕嚕超清涼的氣泡可樂，成本低又超好賺！',
     station: 'drink_machine',
     baseCost: 15,
     basePrice: 60,
@@ -172,7 +172,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'crispy_chicken',
     name: '黃金脆雞堡',
-    description: '酥脆多汁香料炸雞腿排配蜂蜜芥末醬。',
+    description: '咬下去會卡滋響的香酥炸雞堡，配蜂蜜芥末超讚！',
     station: 'fryer',
     baseCost: 52,
     basePrice: 155,
@@ -189,7 +189,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'bacon_burger',
     name: '雙層培根熔岩堡',
-    description: '雙倍厚切牛肉與焦糖脆培根，美食評論家最愛。',
+    description: '兩層厚厚牛肉加上香脆培根，美食家最喜歡點！',
     station: 'grill',
     baseCost: 70,
     basePrice: 210,
@@ -206,7 +206,7 @@ export const INITIAL_MENU: MenuItem[] = [
   {
     id: 'milkshake',
     name: '草莓香草奶昔',
-    description: '新鮮草莓果泥與頂級香草冰淇淋現打，高客單明星商品。',
+    description: '甜甜草莓加上香草冰淇淋現打，超人氣夢幻飲料！',
     station: 'drink_machine',
     baseCost: 38,
     basePrice: 125,
@@ -232,7 +232,7 @@ export const STAFF_CANDIDATES: StaffCandidate[] = [
     stamina: 1.1,
     dailyWage: 180,
     hireCost: 250,
-    bio: '節奏穩健的鐵板職人，漢堡品質穩定不出錯。',
+    bio: '做事很穩重的鐵板師傅，煎出來的漢堡超香超好吃！',
     assetKey: 'characters/staff_chef.webp',
   },
   {
@@ -244,31 +244,31 @@ export const STAFF_CANDIDATES: StaffCandidate[] = [
     stamina: 1.2,
     dailyWage: 260,
     hireCost: 480,
-    bio: '米其林餐車出身的快手主廚，尖峰期也能游刃有餘。',
+    bio: '手腳超快的明星主廚，客人再多也難不倒她！',
     assetKey: 'characters/staff_chef.webp',
   },
   {
     candidateId: 'cashier_mia',
-    name: '小晴',
+    name: '小晴姐姐',
     role: 'cashier',
     speed: 1.18,
     skill: 1.15,
     stamina: 1.15,
     dailyWage: 150,
     hireCost: 200,
-    bio: '笑容滿分的親切收銀員，讓排隊顧客心情變好。',
+    bio: '愛笑又親切的收銀員，讓排隊的客人都很開心！',
     assetKey: 'characters/staff_cashier.webp',
   },
   {
     candidateId: 'cashier_kai',
-    name: '阿凱',
+    name: '阿凱哥哥',
     role: 'cashier',
     speed: 1.4,
     skill: 1.25,
     stamina: 1.25,
     dailyWage: 220,
     hireCost: 380,
-    bio: '點餐手速驚人，擅長推薦加購提升客單價。',
+    bio: '點餐速度超級快，結帳從來不會手忙腳亂！',
     assetKey: 'characters/staff_cashier.webp',
   },
   {
@@ -280,7 +280,7 @@ export const STAFF_CANDIDATES: StaffCandidate[] = [
     stamina: 1.25,
     dailyWage: 165,
     hireCost: 240,
-    bio: '動線靈巧的外場好手，快速送餐並保持卡座一塵不染。',
+    bio: '動作靈巧的外場幫手，會幫忙送餐和把桌子擦乾淨！',
     assetKey: 'characters/staff_server.webp',
   },
   {
@@ -292,15 +292,15 @@ export const STAFF_CANDIDATES: StaffCandidate[] = [
     stamina: 1.35,
     dailyWage: 230,
     hireCost: 420,
-    bio: '外場衝刺王，能同時兼顧多桌送餐與清潔。',
+    bio: '跑得像飛一樣快的外場小幫手，一次照顧好多桌客人！',
     assetKey: 'characters/staff_server.webp',
   },
 ];
 
 export const INITIAL_EQUIPMENT: PlacedEquipment[] = [
   { id: 'eq_counter_1', type: 'counter', gx: 12, gy: 10, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_grill_1', type: 'grill', gx: 3, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
-  { id: 'eq_fryer_1', type: 'fryer', gx: 3, gy: 12, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_grill_1', type: 'grill', gx: 5, gy: 9, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
+  { id: 'eq_fryer_1', type: 'fryer', gx: 5, gy: 13, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
   { id: 'eq_booth_1', type: 'booth', gx: 18, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
   { id: 'eq_booth_2', type: 'booth', gx: 22, gy: 7, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
   { id: 'eq_plant_1', type: 'decor_plant', gx: 15, gy: 2, level: 1, busyUntilTick: 0, assignedStaffId: null, dirty: false, occupantId: null },
