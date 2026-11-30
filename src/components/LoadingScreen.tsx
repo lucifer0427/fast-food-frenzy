@@ -7,26 +7,28 @@ interface LoadingScreenProps {
 export function LoadingScreen({ progress }: LoadingScreenProps) {
   const pct = Math.min(100, Math.round(progress * 100));
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1c100b] text-[#fff8f0] p-6">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center shadow-lg shadow-red-900/40">
-          <UtensilsCrossed className="w-7 h-7 text-white" />
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFF7ED] text-[#7C2D12] p-6">
+      <div className="clay-card p-8 flex flex-col items-center max-w-sm w-full">
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg">
+            <UtensilsCrossed className="w-8 h-8 text-white" />
+          </div>
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[#9A3412]">
+              極味速食小老闆
+            </h1>
+            <p className="text-xs text-orange-600 font-bold">3D 黏土廚房正在準備中…</p>
+          </div>
         </div>
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide">
-            Fast Food Frenzy
-          </h1>
-          <p className="text-xs text-amber-300/80 font-medium">極味速食大亨 · 高畫質引擎載入中</p>
-        </div>
-      </div>
 
-      <div className="w-full max-w-sm h-3.5 rounded-full bg-white/10 overflow-hidden border border-white/10">
-        <div
-          className="h-full bg-gradient-to-r from-red-500 via-amber-400 to-yellow-300 transition-all duration-150"
-          style={{ width: `${pct}%` }}
-        />
+        <div className="w-full h-5 rounded-full bg-orange-100 overflow-hidden border-2 border-orange-200 p-0.5">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-orange-400 via-amber-400 to-emerald-400 transition-all duration-150"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <p className="mt-3 text-base font-extrabold text-orange-600">{pct}%</p>
       </div>
-      <p className="mt-2.5 text-sm font-semibold text-amber-200/90">{pct}%</p>
     </div>
   );
 }

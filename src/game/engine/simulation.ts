@@ -408,7 +408,7 @@ export class GameSimulation {
 
     const names = CUSTOMER_NAMES[type];
     const name = names[Math.floor(Math.random() * names.length)];
-    const maxPatience = type === 'office' ? 68 : type === 'vip' ? 78 : 92;
+    const maxPatience = type === 'office' ? 84 : type === 'vip' ? 94 : 110;
 
     // Pick the counter/kiosk with the fewest customers currently heading to or waiting at it
     const sortedCounters = [...counters].sort((a, b) => {

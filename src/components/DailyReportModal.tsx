@@ -27,25 +27,25 @@ export function DailyReportModal() {
       }}
       className="game-dialog"
     >
-      <div className="rounded-3xl bg-[#22120c] border border-amber-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[86dvh]">
-        <div className="px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+      <div className="clay-card overflow-hidden flex flex-col max-h-[86dvh]">
+        <div className="px-6 py-4 bg-emerald-100/75 border-b-2 border-orange-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <TrendingUp className="w-6 h-6 text-amber-400" />
+            <TrendingUp className="w-6 h-6 text-emerald-600" />
             <div>
-              <h2 className="text-xl font-extrabold text-[#fff8f0]">
-                {isEndOfDay ? `第 ${latestReport.day} 天打烊結算報表` : '經營財務與歷史報表'}
+              <h2 className="text-xl font-extrabold text-[#7C2D12]">
+                {isEndOfDay ? `第 ${latestReport.day} 天營業成績單` : '小老闆營業成績單'}
               </h2>
-              <p className="text-xs text-amber-200/80">
-                目前總資金 ${snapshot.money.toLocaleString()} · 餐廳星等 {snapshot.stars.toFixed(2)} ★
+              <p className="text-xs text-emerald-700 font-bold">
+                目前存錢筒 ${snapshot.money.toLocaleString()} · 餐廳評價 {snapshot.stars.toFixed(2)} ★
               </p>
             </div>
           </div>
           {!isEndOfDay && (
             <button
               type="button"
-              aria-label="關閉視窗"
+              aria-label="關閉"
               onClick={() => openModal('none')}
-              className="touch-target p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+              className="clay-btn touch-target p-2.5 bg-white hover:bg-orange-100 text-orange-800 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -54,24 +54,24 @@ export function DailyReportModal() {
 
         <div className="p-6 overflow-y-auto space-y-5">
           {!latestReport ? (
-            <div className="text-center py-10 text-white/70">
-              <p className="text-base font-bold text-amber-200">今日尚未打烊（22:00 結算）</p>
-              <p className="text-sm mt-2">
-                今日即時營收：${snapshot.todayRevenue.toLocaleString()} · 已服務 {snapshot.todayServed} 位顧客
+            <div className="text-center py-10 text-[#7C2D12]">
+              <p className="text-base font-extrabold text-orange-600">今天還在營業中喔！（晚上 22:00 打烊）</p>
+              <p className="text-sm font-bold mt-2 text-orange-900/75">
+                今天已經收了 ${snapshot.todayRevenue.toLocaleString()} · 招待了 {snapshot.todayServed} 位客人！
               </p>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                  <div className="text-xs text-white/60">餐點營收＋小費</div>
-                  <div className="text-xl font-extrabold text-amber-300 mt-1">
+                <div className="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5">
+                  <div className="text-xs font-bold text-amber-800">總共收到的錢</div>
+                  <div className="text-xl font-extrabold text-amber-600 mt-1">
                     +${(latestReport.revenue + latestReport.tips).toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                  <div className="text-xs text-white/60">食材與營運支出</div>
-                  <div className="text-xl font-extrabold text-red-300 mt-1">
+                <div className="rounded-2xl bg-rose-50 border-2 border-rose-200 p-3.5">
+                  <div className="text-xs font-bold text-rose-800">材料和薪水花費</div>
+                  <div className="text-xl font-extrabold text-rose-600 mt-1">
                     -$
                     {(
                       latestReport.ingredientCost +
@@ -80,23 +80,23 @@ export function DailyReportModal() {
                     ).toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                  <div className="text-xs text-white/60">當日淨利</div>
+                <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3.5">
+                  <div className="text-xs font-bold text-emerald-800">今天賺到多少</div>
                   <div
                     className={`text-xl font-extrabold mt-1 ${
-                      latestReport.netProfit >= 0 ? 'text-emerald-300' : 'text-red-400'
+                      latestReport.netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'
                     }`}
                   >
                     {latestReport.netProfit >= 0 ? '+' : ''}$
                     {latestReport.netProfit.toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                  <div className="text-xs text-white/60">顧客滿意與星等</div>
-                  <div className="text-xl font-extrabold text-yellow-300 mt-1 flex items-center gap-1">
-                    <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                <div className="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5">
+                  <div className="text-xs font-bold text-sky-800">客人給的星星</div>
+                  <div className="text-xl font-extrabold text-amber-500 mt-1 flex items-center gap-1">
+                    <Star className="w-5 h-5 fill-amber-400 text-amber-500" />
                     {latestReport.avgRating.toFixed(1)}
-                    <span className="text-xs font-bold text-white/75 ml-1">
+                    <span className="text-xs font-extrabold text-sky-700 ml-1">
                       ({latestReport.starDelta >= 0 ? '+' : ''}
                       {latestReport.starDelta.toFixed(2)})
                     </span>
@@ -104,30 +104,30 @@ export function DailyReportModal() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2 text-sm">
+              <div className="rounded-2xl bg-white border-2 border-orange-100 p-4 space-y-2 text-sm font-bold">
                 <div className="flex justify-between">
-                  <span className="text-white/75">餐點銷售收入</span>
-                  <span className="font-bold text-white">${latestReport.revenue.toLocaleString()}</span>
+                  <span className="text-orange-900/80">賣餐點收入</span>
+                  <span className="text-[#7C2D12]">+${latestReport.revenue.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/75">顧客額外小費</span>
-                  <span className="font-bold text-emerald-300">+${latestReport.tips.toLocaleString()}</span>
+                  <span className="text-orange-900/80">客人開心給的小費</span>
+                  <span className="text-emerald-600">+${latestReport.tips.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/75">食材原料成本</span>
-                  <span className="font-bold text-red-300">-${latestReport.ingredientCost.toLocaleString()}</span>
+                  <span className="text-orange-900/80">買材料花費</span>
+                  <span className="text-rose-600">-${latestReport.ingredientCost.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/75">員工日薪總計</span>
-                  <span className="font-bold text-red-300">-${latestReport.staffWages.toLocaleString()}</span>
+                  <span className="text-orange-900/80">給小幫手的薪水</span>
+                  <span className="text-rose-600">-${latestReport.staffWages.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/75">店面與設備維護費</span>
-                  <span className="font-bold text-red-300">-${latestReport.upkeepCost.toLocaleString()}</span>
+                  <span className="text-orange-900/80">水電與機器保養費</span>
+                  <span className="text-rose-600">-${latestReport.upkeepCost.toLocaleString()}</span>
                 </div>
-                <div className="pt-2 border-t border-white/10 flex justify-between text-xs text-white/70">
-                  <span>成功服務：{latestReport.customersServed} 人</span>
-                  <span>耐心耗盡離開：{latestReport.customersLost} 人</span>
+                <div className="pt-2 border-t-2 border-orange-100 flex justify-between text-xs text-orange-700">
+                  <span>開心用餐的客人：{latestReport.customersServed} 人</span>
+                  <span>沒等到離開的客人：{latestReport.customersLost} 人</span>
                 </div>
               </div>
             </>
@@ -137,9 +137,9 @@ export function DailyReportModal() {
             <button
               type="button"
               onClick={nextDay}
-              className="touch-target w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-[#1c100b] font-extrabold text-base flex items-center justify-center gap-2 shadow-xl cursor-pointer"
+              className="clay-btn touch-target w-full py-4 bg-gradient-to-b from-orange-400 to-orange-500 hover:brightness-105 text-white font-extrabold text-base flex items-center justify-center gap-2 cursor-pointer"
             >
-              開始第 {snapshot.day + 1} 天營業
+              準備開第 {snapshot.day + 1} 天的店囉！
               <ArrowRight className="w-5 h-5" />
             </button>
           )}

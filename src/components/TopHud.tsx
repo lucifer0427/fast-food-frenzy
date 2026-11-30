@@ -38,43 +38,43 @@ export function TopHud({ onResetCamera }: TopHudProps) {
 
   return (
     <header className="pointer-events-none fixed top-0 inset-x-0 z-20 safe-top flex flex-nowrap items-center justify-between gap-2">
-      {/* Left: Brand, Day, Money, Stars */}
-      <div className="pointer-events-auto flex items-center gap-2 rounded-2xl bg-[#1c100b]/85 backdrop-blur-md border border-amber-400/20 px-3 py-1.5 shadow-xl shrink-0">
-        <div className="flex items-center gap-1.5 pr-2 border-r border-white/15">
-          <span className="px-2 py-0.5 rounded-lg bg-red-600 text-white text-xs font-extrabold whitespace-nowrap">
+      {/* Left: Day, Money, Stars */}
+      <div className="pointer-events-auto clay-pill flex items-center gap-2 px-3 py-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 pr-2 border-r-2 border-orange-200">
+          <span className="px-2.5 py-0.5 rounded-xl bg-orange-500 text-white text-xs font-extrabold whitespace-nowrap shadow-sm">
             第 {snapshot.day} 天
           </span>
           {snapshot.isRushHour && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-300 text-xs font-bold animate-pulse whitespace-nowrap">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-600 text-xs font-extrabold animate-pulse whitespace-nowrap">
               <Flame className="w-3.5 h-3.5" />
-              尖峰潮
+              人潮來了！
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-1 text-amber-300 font-extrabold text-sm sm:text-base whitespace-nowrap">
-          <Coins className="w-4 h-4 text-amber-400" />
+        <div className="flex items-center gap-1 text-amber-600 font-extrabold text-sm sm:text-base whitespace-nowrap">
+          <Coins className="w-4 h-4 text-amber-500" />
           <span>${snapshot.money.toLocaleString()}</span>
         </div>
 
-        <div className="flex items-center gap-1 pl-2 border-l border-white/15 text-yellow-300 font-bold text-sm whitespace-nowrap">
-          <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+        <div className="flex items-center gap-1 pl-2 border-l-2 border-orange-200 text-amber-600 font-extrabold text-sm whitespace-nowrap">
+          <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
           <span>{snapshot.stars.toFixed(1)}</span>
         </div>
 
-        <div className="hidden lg:flex items-center gap-1 pl-2 border-l border-white/15 text-xs text-white/75 font-medium whitespace-nowrap">
-          <span>已服務 {snapshot.todayServed} 人</span>
+        <div className="hidden lg:flex items-center gap-1 pl-2 border-l-2 border-orange-200 text-xs text-orange-800 font-bold whitespace-nowrap">
+          <span>已招待 {snapshot.todayServed} 人</span>
         </div>
       </div>
 
       {/* Right: Clock, Speed Controls, Camera Reset, Mute */}
-      <div className="pointer-events-auto flex items-center gap-1.5 rounded-2xl bg-[#1c100b]/85 backdrop-blur-md border border-amber-400/20 px-2.5 py-1.5 shadow-xl shrink-0">
-        <div className="flex items-center gap-1 px-1.5 text-sm font-bold text-[#fff8f0] tabular-nums whitespace-nowrap">
-          <Clock className="w-4 h-4 text-amber-400" />
+      <div className="pointer-events-auto clay-pill flex items-center gap-1.5 px-2.5 py-1.5 shrink-0">
+        <div className="flex items-center gap-1 px-1.5 text-sm font-extrabold text-[#7C2D12] tabular-nums whitespace-nowrap">
+          <Clock className="w-4 h-4 text-sky-500" />
           <span>{formatClock(snapshot.minuteOfDay)}</span>
         </div>
 
-        <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-xl">
+        <div className="flex items-center gap-1 bg-orange-100/80 p-1 rounded-2xl">
           {speeds.map((sp) => {
             const active = snapshot.speed === sp.value;
             return (
@@ -83,10 +83,10 @@ export function TopHud({ onResetCamera }: TopHudProps) {
                 type="button"
                 aria-label={`設定速度 ${sp.label}`}
                 onClick={() => setSpeed(sp.value)}
-                className={`touch-target px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap ${
+                className={`touch-target px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-amber-500 text-[#1c100b] shadow'
-                    : 'text-white/80 hover:bg-white/10'
+                    ? 'bg-orange-500 text-white shadow'
+                    : 'text-orange-900/75 hover:bg-orange-200/70'
                 }`}
               >
                 {sp.value === 0 ? (
@@ -104,21 +104,21 @@ export function TopHud({ onResetCamera }: TopHudProps) {
 
         <button
           type="button"
-          aria-label="重置視角"
+          aria-label="看全部"
           onClick={onResetCamera}
-          className="touch-target px-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition cursor-pointer"
-          title="重置攝影機視角"
+          className="clay-btn touch-target px-2.5 bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center cursor-pointer"
+          title="回到標準視角"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
 
         <button
           type="button"
-          aria-label={muted ? '開啟音效' : '靜音'}
+          aria-label={muted ? '開啟聲音' : '關掉聲音'}
           onClick={toggleMute}
-          className="touch-target px-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition cursor-pointer"
+          className="clay-btn touch-target px-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center cursor-pointer"
         >
-          {muted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+          {muted ? <VolumeX className="w-4 h-4 text-rose-500" /> : <Volume2 className="w-4 h-4 text-emerald-600" />}
         </button>
       </div>
     </header>

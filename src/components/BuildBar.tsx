@@ -34,47 +34,46 @@ export function BuildBar() {
     previewValid = snapshot.equipment.some(
       (e) => e.gx === build.previewGx && e.gy === build.previewGy,
     );
-    if (!previewValid) previewReason = '此格無設備可拆';
+    if (!previewValid) previewReason = '這裡沒有設備喔！';
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-20 inset-x-0 z-20 flex flex-col items-center gap-2.5 px-4">
-      {/* Two-step tablet confirmation bar */}
+    <div className="pointer-events-none fixed bottom-22 inset-x-0 z-20 flex flex-col items-center gap-2.5 px-4">
       {(build.selectedType || build.removeMode) && (
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#261610]/95 backdrop-blur-xl border border-amber-400/35 px-4 py-2.5 shadow-2xl">
+        <div className="pointer-events-auto clay-pill flex items-center gap-3 px-4 py-2.5">
           {!hasPreview ? (
-            <span className="text-sm font-bold text-amber-200 px-2">
+            <span className="text-sm font-extrabold text-orange-800 px-2">
               {build.removeMode
-                ? '請點選畫面上欲拆除的設備'
-                : '請點選網格預覽擺放位置（左側為廚房區、右側為大廳）'}
+                ? '點一下想要收起來的設備'
+                : '點一下地板格子看位置（左邊藍色是廚房、右邊黃色是用餐區）'}
             </span>
           ) : (
             <>
               <span
-                className={`text-sm font-bold px-2 ${
-                  previewValid ? 'text-emerald-300' : 'text-red-300'
+                className={`text-sm font-extrabold px-2 ${
+                  previewValid ? 'text-emerald-600' : 'text-rose-600'
                 }`}
               >
                 {previewValid
                   ? build.removeMode
-                    ? '確認拆除此設備？'
-                    : '位置可擺放，確認放置？'
+                    ? '確定要收起來嗎？'
+                    : '這個位子剛剛好！要放這裡嗎？'
                   : previewReason}
               </span>
               {previewValid && (
                 <button
                   type="button"
                   onClick={confirmBuildAction}
-                  className="touch-target px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052e16] font-extrabold text-sm flex items-center gap-1.5 cursor-pointer"
+                  className="clay-btn touch-target px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
-                  確認
+                  確定！
                 </button>
               )}
               <button
                 type="button"
                 onClick={cancelBuildPreview}
-                className="touch-target px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center gap-1 cursor-pointer"
+                className="clay-btn touch-target px-3.5 py-2 bg-orange-100 hover:bg-orange-200 text-orange-800 font-extrabold text-sm flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
                 重選
@@ -84,8 +83,7 @@ export function BuildBar() {
         </div>
       )}
 
-      {/* Equipment horizontal scroll tray */}
-      <div className="pointer-events-auto max-w-5xl w-full rounded-2xl bg-[#1c100b]/92 backdrop-blur-xl border border-amber-400/25 p-2.5 shadow-2xl flex items-center gap-2.5 overflow-x-auto">
+      <div className="pointer-events-auto max-w-5xl w-full clay-card p-2.5 flex items-center gap-2.5 overflow-x-auto">
         {EQUIPMENT_CATALOG.map((item) => {
           const selected = build.selectedType === item.type;
           const affordable = snapshot.money >= item.cost;
@@ -94,28 +92,28 @@ export function BuildBar() {
               key={item.type}
               type="button"
               onClick={() => chooseBuildType(selected ? null : item.type)}
-              className={`shrink-0 w-36 sm:w-40 rounded-xl p-2 text-left border transition cursor-pointer flex items-center gap-2.5 ${
+              className={`shrink-0 w-40 rounded-2xl p-2.5 text-left border-2 transition cursor-pointer flex items-center gap-2.5 ${
                 selected
-                  ? 'bg-amber-500/25 border-amber-400 shadow-lg'
-                  : 'bg-white/5 border-white/10 hover:bg-white/10'
+                  ? 'bg-orange-100 border-orange-400 shadow-md scale-[1.02]'
+                  : 'bg-white border-orange-100 hover:border-orange-300'
               }`}
             >
               <img
                 src={assetUrl(`assets/${item.assetKey}`)}
                 alt={item.name}
-                className="w-11 h-11 object-contain shrink-0"
+                className="w-12 h-12 object-contain shrink-0"
               />
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#fff8f0] truncate">{item.name}</div>
+                <div className="text-xs font-extrabold text-[#7C2D12] truncate">{item.name}</div>
                 <div
                   className={`text-xs font-extrabold ${
-                    affordable ? 'text-amber-300' : 'text-red-400'
+                    affordable ? 'text-orange-600' : 'text-rose-500'
                   }`}
                 >
                   ${item.cost}
                 </div>
-                <div className="text-[10px] text-white/55">
-                  {item.zone === 'kitchen' ? '廚房區' : item.zone === 'dining' ? '大廳區' : '全區'}
+                <div className="text-[10px] font-bold text-orange-800/60">
+                  {item.zone === 'kitchen' ? '廚房區' : item.zone === 'dining' ? '用餐區' : '隨便放'}
                 </div>
               </div>
             </button>
@@ -125,21 +123,21 @@ export function BuildBar() {
         <button
           type="button"
           onClick={toggleRemoveMode}
-          className={`touch-target shrink-0 px-4 py-3 rounded-xl border font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer ${
+          className={`clay-btn touch-target shrink-0 px-4 py-3 border-2 font-extrabold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer ${
             build.removeMode
-              ? 'bg-red-500/30 border-red-400 text-red-200'
-              : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+              ? 'bg-rose-500 border-rose-300 text-white'
+              : 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100'
           }`}
         >
           <Trash2 className="w-4 h-4" />
-          <span>拆除回收</span>
+          <span>收起設備</span>
         </button>
 
         <button
           type="button"
-          aria-label="關閉建造列"
+          aria-label="關閉蓋設備"
           onClick={toggleBuildPanel}
-          className="touch-target shrink-0 px-3 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 flex items-center justify-center cursor-pointer"
+          className="clay-btn touch-target shrink-0 px-3 py-3 bg-orange-100 hover:bg-orange-200 text-orange-800 flex items-center justify-center cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>

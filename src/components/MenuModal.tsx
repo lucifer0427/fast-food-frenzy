@@ -23,9 +23,9 @@ export function MenuModal() {
   }, [activeModal]);
 
   const stationNames: Record<string, string> = {
-    grill: '需鐵板煎台',
-    fryer: '需雙槽油炸機',
-    drink_machine: '需氣泡奶昔機',
+    grill: '要用鐵板煎台',
+    fryer: '要用油炸機',
+    drink_machine: '要用飲料機',
   };
 
   return (
@@ -37,19 +37,19 @@ export function MenuModal() {
       }}
       className="game-dialog"
     >
-      <div className="rounded-3xl bg-[#22120c] border border-amber-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[86dvh]">
-        <div className="px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+      <div className="clay-card overflow-hidden flex flex-col max-h-[86dvh]">
+        <div className="px-6 py-4 bg-amber-100/75 border-b-2 border-orange-200 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-extrabold text-[#fff8f0]">菜單研發與定價策略</h2>
-            <p className="text-xs text-amber-200/80">
-              調整售價可影響顧客點單意願與毛利率；升級配方可提升美味評分
+            <h2 className="text-xl font-extrabold text-[#7C2D12]">小老闆的菜單與定價</h2>
+            <p className="text-xs text-orange-700 font-bold">
+              賣太貴大家會捨不得買，價錢剛剛好才會大受歡迎喔！
             </p>
           </div>
           <button
             type="button"
-            aria-label="關閉視窗"
+            aria-label="關閉"
             onClick={() => openModal('none')}
-            className="touch-target p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+            className="clay-btn touch-target p-2.5 bg-white hover:bg-orange-100 text-orange-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -62,60 +62,54 @@ export function MenuModal() {
             const hasStation = snapshot.equipment.some((e) => e.type === item.station);
             const upgradeCost = 300 * item.qualityLevel;
 
+            const demandLabel =
+              demand >= 1.1
+                ? '超搶手！大家排隊買'
+                : demand >= 0.85
+                  ? '剛剛好！大家喜歡'
+                  : '有點貴囉，買的人變少';
+
             return (
               <div
                 key={item.id}
-                className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${
-                  item.unlocked
-                    ? 'bg-white/5 border-white/15'
-                    : 'bg-black/25 border-white/10'
+                className={`rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 shadow-sm ${
+                  item.unlocked ? 'bg-white border-orange-200' : 'bg-orange-50/70 border-orange-100'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
                   <img
                     src={assetUrl(`assets/${item.assetKey}`)}
                     alt={item.name}
-                    className={`w-16 h-16 object-contain shrink-0 rounded-2xl bg-white/5 p-1.5 ${
+                    className={`w-16 h-16 object-contain shrink-0 rounded-2xl bg-orange-50 p-1.5 ${
                       !item.unlocked ? 'grayscale opacity-60' : ''
                     }`}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-extrabold text-base text-[#fff8f0] truncate">
+                      <h3 className="font-extrabold text-base text-[#7C2D12] truncate">
                         {item.name}
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-amber-200 shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-[11px] font-extrabold text-sky-700 shrink-0">
                         {stationNames[item.station]}
                       </span>
                     </div>
-                    <p className="text-xs text-white/70 mt-1">{item.description}</p>
+                    <p className="text-xs text-orange-900/75 font-medium mt-1">{item.description}</p>
                     {item.unlocked && !hasStation && (
-                      <p className="text-[11px] text-red-300 font-bold mt-1">
-                        ⚠ 廚房尚未擺放對應設備，顧客暫無法點此餐點
+                      <p className="text-[11px] text-rose-600 font-extrabold mt-1">
+                        記得去「蓋設備」放這台機器，客人才點得到喔！
                       </p>
                     )}
                   </div>
                 </div>
 
                 {item.unlocked ? (
-                  <div className="space-y-3 pt-2 border-t border-white/10">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-white/75">
-                        售價：<strong className="text-amber-300 text-sm">${item.price}</strong>
-                        <span className="text-white/50 ml-1.5">
-                          (毛利 +${profit})
+                  <div className="space-y-3 pt-2 border-t-2 border-orange-100">
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span className="text-[#7C2D12]">
+                        賣 <strong className="text-orange-600 text-sm">${item.price}</strong>
+                        <span className="text-orange-700/70 ml-1">
+                          − 材料 ${item.baseCost} = 每份賺 <strong className="text-emerald-600">+${profit}</strong>
                         </span>
-                      </span>
-                      <span
-                        className={`font-bold ${
-                          demand >= 1.05
-                            ? 'text-emerald-300'
-                            : demand >= 0.8
-                              ? 'text-amber-200'
-                              : 'text-red-300'
-                        }`}
-                      >
-                        需求度 {Math.round(demand * 100)}%
                       </span>
                     </div>
 
@@ -130,18 +124,31 @@ export function MenuModal() {
                     />
 
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1 text-xs font-bold text-yellow-300">
-                        {Array.from({ length: 3 }).map((_, idx) => (
-                          <Star
-                            key={idx}
-                            className={`w-4 h-4 ${
-                              idx < item.qualityLevel
-                                ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-white/20'
-                            }`}
-                          />
-                        ))}
-                        <span className="ml-1 text-white/75">配方品質</span>
+                      <div className="space-y-1">
+                        <div
+                          className={`text-xs font-extrabold ${
+                            demand >= 1.1
+                              ? 'text-emerald-600'
+                              : demand >= 0.85
+                                ? 'text-orange-600'
+                                : 'text-rose-600'
+                          }`}
+                        >
+                          {demandLabel}
+                        </div>
+                        <div className="flex items-center gap-1 text-xs font-bold text-amber-600">
+                          {Array.from({ length: 3 }).map((_, idx) => (
+                            <Star
+                              key={idx}
+                              className={`w-4 h-4 ${
+                                idx < item.qualityLevel
+                                  ? 'fill-amber-400 text-amber-500'
+                                  : 'text-orange-200'
+                              }`}
+                            />
+                          ))}
+                          <span className="ml-1 text-orange-800/75">美味程度</span>
+                        </div>
                       </div>
 
                       {item.qualityLevel < 3 ? (
@@ -149,13 +156,13 @@ export function MenuModal() {
                           type="button"
                           onClick={() => upgradeMenuQuality(item.id)}
                           disabled={snapshot.money < upgradeCost}
-                          className="touch-target px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-[#1c100b] font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+                          className="clay-btn touch-target px-3.5 py-2 bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-white font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
-                          研發升級 (${upgradeCost})
+                          變得更美味 (${upgradeCost})
                         </button>
                       ) : (
-                        <span className="text-xs font-bold text-emerald-300">頂級配方</span>
+                        <span className="text-xs font-extrabold text-emerald-600">超級美味滿分！</span>
                       )}
                     </div>
                   </div>
@@ -166,10 +173,10 @@ export function MenuModal() {
                     disabled={
                       snapshot.stars < item.unlockStars || snapshot.money < item.unlockCost
                     }
-                    className="touch-target w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-45 border border-amber-400/35 text-amber-200 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="clay-btn touch-target w-full py-2.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-45 text-[#7C2D12] font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
-                    解鎖研發（${item.unlockCost} · 需 {item.unlockStars} ★）
+                    學會做這道菜（${item.unlockCost} · 需要 {item.unlockStars} ★）
                   </button>
                 )}
               </div>

@@ -16,7 +16,7 @@ export function StaffModal() {
   }, [activeModal]);
 
   const roleLabel = (role: string) =>
-    role === 'chef' ? '廚師' : role === 'cashier' ? '收銀員' : '外場服務員';
+    role === 'chef' ? '廚師' : role === 'cashier' ? '收銀員' : '服務員';
 
   const totalWages = snapshot.staff.reduce((sum, s) => sum + s.dailyWage, 0);
 
@@ -29,45 +29,44 @@ export function StaffModal() {
       }}
       className="game-dialog"
     >
-      <div className="rounded-3xl bg-[#22120c] border border-amber-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[86dvh]">
-        <div className="px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+      <div className="clay-card overflow-hidden flex flex-col max-h-[86dvh]">
+        <div className="px-6 py-4 bg-sky-100/70 border-b-2 border-orange-200 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-extrabold text-[#fff8f0]">員工招募與編制管理</h2>
-            <p className="text-xs text-amber-200/80">
-              目前在職 {snapshot.staff.length} / 18 人 · 每日總薪資 ${totalWages}
+            <h2 className="text-xl font-extrabold text-[#7C2D12]">找可愛小幫手</h2>
+            <p className="text-xs text-sky-700 font-bold">
+              目前有 {snapshot.staff.length} / 18 位幫手 · 每天總薪水 ${totalWages}
             </p>
           </div>
           <button
             type="button"
-            aria-label="關閉視窗"
+            aria-label="關閉"
             onClick={() => openModal('none')}
-            className="touch-target p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+            className="clay-btn touch-target p-2.5 bg-white hover:bg-orange-100 text-orange-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 overflow-y-auto space-y-6">
-          {/* Current Staff */}
           <section>
-            <h3 className="text-sm font-bold text-amber-300 mb-3">在職團隊</h3>
+            <h3 className="text-sm font-extrabold text-orange-700 mb-3">店裡的小幫手</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {snapshot.staff.map((s) => (
                 <div
                   key={s.id}
-                  className="rounded-2xl bg-white/5 border border-white/10 p-3.5 flex items-center justify-between gap-3"
+                  className="rounded-2xl bg-white border-2 border-orange-100 p-3.5 flex items-center justify-between gap-3 shadow-sm"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <img
                       src={assetUrl(`assets/${s.assetKey}`)}
                       alt={s.name}
-                      className="w-14 h-14 object-contain shrink-0 bg-white/5 rounded-xl p-1"
+                      className="w-14 h-14 object-contain shrink-0 bg-orange-50 rounded-2xl p-1"
                     />
                     <div className="min-w-0">
-                      <div className="font-extrabold text-[#fff8f0] truncate">{s.name}</div>
-                      <div className="text-xs font-bold text-amber-300">{roleLabel(s.role)}</div>
-                      <div className="text-[11px] text-white/70 mt-0.5">
-                        速度 {s.speed.toFixed(2)}x · 技術 {s.skill.toFixed(2)}x · 日薪 ${s.dailyWage}
+                      <div className="font-extrabold text-[#7C2D12] truncate">{s.name}</div>
+                      <div className="text-xs font-extrabold text-sky-600">{roleLabel(s.role)}</div>
+                      <div className="text-[11px] font-bold text-orange-800/75 mt-0.5">
+                        速度 {s.speed.toFixed(1)}x · 手藝 {s.skill.toFixed(1)}x · 薪水 ${s.dailyWage}
                       </div>
                     </div>
                   </div>
@@ -75,43 +74,42 @@ export function StaffModal() {
                     type="button"
                     onClick={() => fireStaff(s.id)}
                     disabled={snapshot.staff.length <= 1}
-                    className="touch-target px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 disabled:opacity-35 text-red-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="clay-btn touch-target px-3 py-2 bg-rose-100 hover:bg-rose-200 disabled:opacity-35 text-rose-700 text-xs font-extrabold flex items-center gap-1 cursor-pointer"
                   >
                     <UserMinus className="w-4 h-4" />
-                    解僱
+                    請他休息
                   </button>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Candidates */}
           <section>
-            <h3 className="text-sm font-bold text-emerald-300 mb-3">人才市場（招募新員工）</h3>
+            <h3 className="text-sm font-extrabold text-emerald-700 mb-3">邀請新幫手加入</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {STAFF_CANDIDATES.map((c) => {
                 const affordable = snapshot.money >= c.hireCost;
                 return (
                   <div
                     key={c.candidateId}
-                    className="rounded-2xl bg-white/5 border border-white/10 p-3.5 flex flex-col justify-between gap-3"
+                    className="rounded-2xl bg-white border-2 border-orange-100 p-3.5 flex flex-col justify-between gap-3 shadow-sm"
                   >
                     <div className="flex items-start gap-3">
                       <img
                         src={assetUrl(`assets/${c.assetKey}`)}
                         alt={c.name}
-                        className="w-14 h-14 object-contain shrink-0 bg-white/5 rounded-xl p-1"
+                        className="w-14 h-14 object-contain shrink-0 bg-orange-50 rounded-2xl p-1"
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-extrabold text-[#fff8f0]">{c.name}</span>
-                          <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+                          <span className="font-extrabold text-[#7C2D12]">{c.name}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[11px] font-extrabold">
                             {roleLabel(c.role)}
                           </span>
                         </div>
-                        <p className="text-xs text-white/70 mt-1">{c.bio}</p>
-                        <div className="text-[11px] text-white/80 mt-1.5 font-medium">
-                          速度 {c.speed.toFixed(2)}x · 技術 {c.skill.toFixed(2)}x · 日薪 ${c.dailyWage}
+                        <p className="text-xs text-orange-900/75 font-medium mt-1">{c.bio}</p>
+                        <div className="text-[11px] font-bold text-orange-800/80 mt-1.5">
+                          速度 {c.speed.toFixed(1)}x · 手藝 {c.skill.toFixed(1)}x · 每天薪水 ${c.dailyWage}
                         </div>
                       </div>
                     </div>
@@ -119,10 +117,10 @@ export function StaffModal() {
                       type="button"
                       onClick={() => hireStaff(c)}
                       disabled={!affordable || snapshot.staff.length >= 18}
-                      className="touch-target w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#052e16] font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="clay-btn touch-target w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <UserPlus className="w-4 h-4" />
-                      招募聘用（簽約金 ${c.hireCost}）
+                      請他來幫忙（簽約 ${c.hireCost}）
                     </button>
                   </div>
                 );

@@ -7,39 +7,39 @@ export function StartOverlay() {
   if (started) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-[#1c100b]">
+    <div className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-[#FFF7ED]">
       <img
         src={assetUrl('assets/bg/hero_cover.webp')}
-        alt="Fast Food Frenzy Cover"
-        className="absolute inset-0 w-full h-full object-cover opacity-65 scale-105"
+        alt="極味速食小老闆 3D 黏土封面"
+        className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#140a06] via-[#140a06]/55 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-orange-950/35 via-transparent to-sky-200/20" />
 
-      <div className="relative z-10 max-w-2xl w-full mx-6 rounded-3xl bg-[#22120c]/85 backdrop-blur-xl border border-amber-400/25 p-7 sm:p-10 shadow-2xl text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold mb-4">
-          <Sparkles className="w-4 h-4" />
-          平板高畫質 2D 模擬經營大亨
+      <div className="relative z-10 max-w-2xl w-full mx-6 clay-card p-7 sm:p-9 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 border-2 border-orange-300 text-orange-700 text-xs sm:text-sm font-extrabold mb-3">
+          <Sparkles className="w-4 h-4 text-orange-500" />
+          3D 黏土速食店 · 小老闆大挑戰
         </div>
 
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#fff8f0] tracking-tight drop-shadow">
-          極味速食大亨
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#9A3412] tracking-tight">
+          極味速食小老闆
         </h1>
-        <p className="mt-2 text-amber-200/90 text-sm sm:text-base font-medium">
-          Fast Food Frenzy — 打造你的五星級美式精品速食帝國
+        <p className="mt-2 text-orange-700 text-sm sm:text-base font-bold">
+          一起動手蓋餐廳、做漢堡、招待客人賺金幣吧！
         </p>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 text-left text-xs sm:text-sm">
-          <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-            <div className="font-bold text-amber-300 mb-1">廚房與動線</div>
-            <div className="text-white/75">自由擺設煎台、油炸機與卡座，升級設備加速出餐。</div>
+        <div className="mt-5 grid grid-cols-3 gap-3 text-left text-xs sm:text-sm">
+          <div className="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5">
+            <div className="font-extrabold text-sky-700 mb-1">1. 蓋好玩設備</div>
+            <div className="text-sky-900/80 font-medium">放煎台、炸薯條機和可愛座位，讓餐廳變漂亮！</div>
           </div>
-          <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-            <div className="font-bold text-amber-300 mb-1">員工與客群</div>
-            <div className="text-white/75">招募廚師、收銀與服務員，迎戰上班族與 VIP 評論家。</div>
+          <div className="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5">
+            <div className="font-extrabold text-amber-700 mb-1">2. 找可愛幫手</div>
+            <div className="text-amber-900/80 font-medium">請廚師、收銀員和服務員一起幫忙做餐點！</div>
           </div>
-          <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-            <div className="font-bold text-amber-300 mb-1">定價與財報</div>
-            <div className="text-white/75">自訂餐點售價與品質研發，每天結算損益衝刺 5★！</div>
+          <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3.5">
+            <div className="font-extrabold text-emerald-700 mb-1">3. 賺錢看成績</div>
+            <div className="text-emerald-900/80 font-medium">決定食物賣多少錢，每天看看自己賺了多少！</div>
           </div>
         </div>
 
@@ -48,29 +48,29 @@ export function StartOverlay() {
             <button
               type="button"
               onClick={() => startGame(true)}
-              className="touch-target w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 active:scale-95 text-[#1c100b] font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-amber-500/30 transition cursor-pointer"
+              className="clay-btn touch-target w-full sm:w-auto px-8 py-3.5 bg-gradient-to-b from-orange-400 to-orange-500 hover:brightness-105 text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <Play className="w-5 h-5 fill-current" />
-              繼續經營店面
+              繼續開我的店！
             </button>
           )}
 
           <button
             type="button"
             onClick={() => startGame(false)}
-            className={`touch-target w-full sm:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 transition active:scale-95 cursor-pointer ${
+            className={`clay-btn touch-target w-full sm:w-auto px-8 py-3.5 font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer ${
               hasSave
-                ? 'bg-white/10 hover:bg-white/20 text-[#fff8f0] border border-white/20'
-                : 'bg-gradient-to-r from-red-600 to-amber-500 hover:brightness-110 text-white shadow-lg shadow-red-600/35'
+                ? 'bg-sky-500 hover:bg-sky-400 text-white'
+                : 'bg-gradient-to-b from-orange-400 to-orange-600 hover:brightness-105 text-white'
             }`}
           >
             {hasSave ? <RotateCcw className="w-5 h-5" /> : <Star className="w-5 h-5 fill-current" />}
-            {hasSave ? '重新開立新店' : '開始營業！'}
+            {hasSave ? '重新開一家新店' : '一起開店囉！'}
           </button>
         </div>
 
-        <p className="mt-4 text-xs text-white/55">
-          平板操作提示：單指拖曳移動視角、雙指捏合縮放畫面，點選設備可升級或調整。
+        <p className="mt-4 text-xs text-orange-800/70 font-bold">
+          小提示：用手指滑動可以移動畫面，兩根手指捏合可以放大縮小喔！
         </p>
       </div>
     </div>

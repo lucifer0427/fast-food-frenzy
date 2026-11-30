@@ -104,7 +104,7 @@ export class DinerRenderer {
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       autoDensity: true,
       antialias: true,
-      backgroundColor: 0x1c100b,
+      backgroundColor: 0xfff7ed,
       powerPreference: 'high-performance',
     });
 

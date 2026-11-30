@@ -77,9 +77,9 @@ export class DayNightLighting {
       this.warmGlowContainer.alpha = 0.3 + 0.45 * t;
     } else {
       const t = Math.min(1, (hour - 19.5) / 2.0);
-      this.ambientOverlay.tint = 0x1e1b4b;
-      this.ambientOverlay.alpha = 0.16 + 0.14 * t;
-      this.warmGlowContainer.alpha = 0.78 + 0.22 * t;
+      this.ambientOverlay.tint = 0x6366f1;
+      this.ambientOverlay.alpha = 0.08 + 0.07 * t;
+      this.warmGlowContainer.alpha = 0.7 + 0.25 * t;
     }
   }
 }

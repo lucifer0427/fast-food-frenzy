@@ -114,11 +114,11 @@ export function App() {
   }, [selectedEntity]);
 
   return (
-    <main className="relative w-full h-dvh overflow-hidden bg-[#1c100b]">
+    <main className="relative w-full h-dvh overflow-hidden bg-[#FFF7ED]">
       <div
         ref={canvasHostRef}
         className="game-canvas-container w-full h-full"
-        aria-label="速食店經營遊戲畫布"
+        aria-label="3D 黏土速食店遊戲畫布"
       />
 
       {loadProgress < 1 && <LoadingScreen progress={loadProgress} />}
@@ -139,12 +139,12 @@ export function App() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`px-4 py-2.5 rounded-2xl backdrop-blur-md border text-xs sm:text-sm font-bold shadow-xl ${
+            className={`px-4 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-extrabold shadow-lg ${
               t.tone === 'success'
-                ? 'bg-emerald-950/90 border-emerald-400/50 text-emerald-200'
+                ? 'bg-emerald-100 border-emerald-400 text-emerald-800'
                 : t.tone === 'warning'
-                  ? 'bg-red-950/90 border-red-400/50 text-red-200'
-                  : 'bg-[#1c100b]/90 border-amber-400/40 text-amber-200'
+                  ? 'bg-rose-100 border-rose-400 text-rose-800'
+                  : 'bg-[#FFF7ED] border-orange-300 text-[#7C2D12]'
             }`}
           >
             {t.text}
